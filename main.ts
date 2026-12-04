@@ -53,12 +53,12 @@ function theilSenSlope(ys: number[]): number {
 }
 
 function scoreGame(g: Game, platSlope: number): number {
-  const dv = g.daily_visits;
+  const dv = Array.isArray(g.daily_visits) ? g.daily_visits : [];
   let s = 0;
-  while (s < dv.length && dv[s] === 0) s++;
+  while (s < dv.length && dv[s] <= 0) s++;
   const active = dv.slice(s);
   const m = active.length;
-  const ys = m > 0 ? active.map((v) => Math.log(v + 1)) : [0];
+  const ys = m > 0 ? active.map((v) => Math.log(Math.max(0, v) + 1)) : [0];
 
   let maxJump = 0;
   let spikeIdx = -1;
